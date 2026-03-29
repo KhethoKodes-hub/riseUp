@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RISEUP Hygiene | Services & Products — Tailor-Made Hygiene Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sky: #0ea5e9;
+      --sky-light: #bae6fd;
+      --sky-pale: #f0f9ff;
+      --white: #ffffff;
+      --glass: rgba(255,255,255,0.18);
+      --glass-border: rgba(255,255,255,0.35);
+      --text-dark: #0c1a2e;
+      --text-mid: #334155;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f0f9ff;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .playfair {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* ─── GLASS CARD ─── */
+    .glass {
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 20px;
+    }
+
+    .glass-dark {
+      background: rgba(12, 26, 46, 0.55);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+    }
+
+    .glass-white {
+      background: rgba(255,255,255,0.68);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: 28px;
+    }
+
+    /* ─── NAVBAR ─── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom: 1px solid rgba(14, 165, 233, 0.12);
+    }
+
+    .nav-link {
+      position: relative;
+      font-weight: 500;
+      color: #334155;
+      transition: color .25s;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      border-radius: 2px;
+      transition: width .3s ease;
+    }
+    .nav-link:hover { color: #0284c7; }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.active { color: #0284c7; }
+    .nav-link.active::after { width: 100%; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+      color: white;
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      transition: all .3s ease;
+      box-shadow: 0 4px 18px rgba(14,165,233,0.3);
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(14,165,233,0.45);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(14,165,233,0.5);
+      color: #0284c7;
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      background: rgba(255,255,255,0.5);
+      backdrop-filter: blur(8px);
+      transition: all .3s ease;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      background: rgba(14,165,233,0.08);
+      border-color: #0ea5e9;
+      transform: translateY(-2px);
+    }
+
+    /* ─── HERO SECTION WITH BACKGROUND ─── */
+    .hero-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section .bg-img {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+    .hero-section .bg-overlay {
+      position: absolute; inset: 0;
+      z-index: 1;
+    }
+    .hero-section .content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .overlay-light {
+      background: linear-gradient(120deg,
+        rgba(240,249,255,0.97) 0%,
+        rgba(186,230,253,0.88) 38%,
+        rgba(14,165,233,0.35) 70%,
+        rgba(2,132,199,0.25) 100%);
+    }
+    .overlay-dark {
+      background: linear-gradient(135deg,
+        rgba(12,26,46,0.88) 0%,
+        rgba(14,165,233,0.75) 100%);
+    }
+    .overlay-soft {
+      background: linear-gradient(135deg,
+        rgba(240,249,255,0.95) 0%,
+        rgba(186,230,253,0.85) 50%,
+        rgba(14,165,233,0.3) 100%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(14,165,233,0.25);
+      color: #0284c7;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 50px;
+      letter-spacing: 0.04em;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #0ea5e9;
+    }
+
+    /* Service Cards */
+    .service-card {
+      position: relative;
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 24px;
+      padding: 36px 28px;
+      overflow: hidden;
+      transition: all .4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      cursor: pointer;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8, #7dd3fc);
+      opacity: 0;
+      transition: opacity .35s;
+    }
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(14,165,233,0.18);
+      background: rgba(255,255,255,0.9);
+      border-color: rgba(14,165,233,0.3);
+    }
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon-wrap {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      color: #0284c7;
+      transition: all .35s ease;
+      box-shadow: 0 4px 16px rgba(14,165,233,0.15);
+    }
+    .service-card:hover .service-icon-wrap {
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: white;
+      transform: scale(1.1) rotate(-5deg);
+      box-shadow: 0 8px 24px rgba(14,165,233,0.4);
+    }
+
+    /* Approach Steps */
+    .approach-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 16px;
+      padding: 18px 22px;
+      transition: all .35s ease;
+    }
+    .approach-step:hover {
+      transform: translateX(8px);
+      background: rgba(255,255,255,0.9);
+      border-color: rgba(14,165,233,0.3);
+      box-shadow: 0 8px 28px rgba(14,165,233,0.14);
+    }
+    .step-num {
+      min-width: 40px; height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      color: #0284c7;
+      font-size: 0.9rem;
+      transition: all .35s ease;
+    }
+    .approach-step:hover .step-num {
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      color: white;
+    }
+
+    /* Client Badges */
+    .client-badge {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(14,165,233,0.25);
+      border-radius: 20px;
+      padding: 20px 24px;
+      transition: all .3s ease;
+    }
+    .client-badge:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.9);
+      border-color: #0ea5e9;
+      box-shadow: 0 12px 28px rgba(14,165,233,0.15);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-closed { max-height: 0; opacity: 0; visibility: hidden; overflow: hidden; transition: all .35s ease-out; }
+    .mobile-menu-open { max-height: 520px; opacity: 1; visibility: visible; transition: all .4s ease-in-out; }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    html { scroll-behavior: smooth; }
+    ::selection { background: #bae6fd; color: #0c1a2e; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<header>
+  <div style="max-width:1280px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;">
+    <a href="index.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
+      <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#0ea5e9,#38bdf8);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(14,165,233,0.35);">
+        <i class="fas fa-hand-sparkles" style="color:white;font-size:1.2rem;"></i>
+      </div>
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;color:#0c1a2e;line-height:1;">RISEUP <span style="color:#0ea5e9;">Hygiene</span></div>
+        <div style="font-size:0.65rem;color:#64748b;letter-spacing:0.06em;text-transform:uppercase;">Pty Ltd · Cleaner. Safer. Healthier.</div>
+      </div>
+    </a>
+
+    <nav style="display:none;" class="desk-nav" id="deskNav">
+      <a href="index.html" class="nav-link" style="margin:0 18px;text-decoration:none;font-size:0.9rem;">Home</a>
+      <a href="about.html" class="nav-link" style="margin:0 18px;text-decoration:none;font-size:0.9rem;">About</a>
+      <a href="services.html" class="nav-link active" style="margin:0 18px;text-decoration:none;font-size:0.9rem;">Services</a>
+      <a href="contact.html" class="btn-primary" style="margin-left:18px;font-size:0.875rem;">Get a Quote →</a>
+    </nav>
+
+    <button id="menuBtn" style="background:none;border:none;cursor:pointer;font-size:1.4rem;color:#334155;display:block;" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="mobile-menu-closed" style="background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(14,165,233,0.1);">
+    <div style="padding:16px 24px 24px;display:flex;flex-direction:column;gap:4px;">
+      <a href="index.html" class="mobile-nav-link" style="padding:12px 0;color:#334155;text-decoration:none;font-weight:500;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:10px;"><i class="fas fa-home" style="color:#0ea5e9;width:18px;"></i> Home</a>
+      <a href="about.html" class="mobile-nav-link" style="padding:12px 0;color:#334155;text-decoration:none;font-weight:500;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:10px;"><i class="fas fa-info-circle" style="color:#0ea5e9;width:18px;"></i> About Us</a>
+      <a href="services.html" class="mobile-nav-link" style="padding:12px 0;color:#0ea5e9;text-decoration:none;font-weight:500;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:10px;"><i class="fas fa-sparkles" style="color:#0ea5e9;width:18px;"></i> Services</a>
+      <a href="contact.html" class="btn-primary" style="text-align:center;margin-top:12px;text-decoration:none;">📞 Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  @media(min-width:768px){
+    #deskNav{display:flex !important;align-items:center;}
+    #menuBtn{display:none !important;}
+  }
+</style>
+
+<main>
+
+<!-- ═══════════════════════ HERO SECTION ═══════════════════════ -->
+<section class="hero-section" style="min-height:70vh;">
+  <div class="bg-img" style="background-image: url('https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=1800&q=80');"></div>
+  <div class="bg-overlay overlay-light"></div>
+  <div class="content" style="max-width:1280px;margin:0 auto;padding:100px 24px 120px;text-align:center;">
+    <div class="badge reveal" style="margin:0 auto 24px;width:fit-content;">
+      <i class="fas fa-star-of-life" style="color:#0ea5e9;"></i>
+      Tailor-made & project specific
+    </div>
+    <h1 class="reveal playfair" style="font-size:clamp(2.8rem,6vw,4.5rem);font-weight:900;color:#0c1a2e;margin-bottom:24px;">
+      Our <span style="background:linear-gradient(90deg,#0284c7,#38bdf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Products & Services</span>
+    </h1>
+    <div style="width:80px;height:4px;background:linear-gradient(90deg,#0ea5e9,#38bdf8);border-radius:2px;margin:0 auto 28px;"></div>
+    <p class="reveal" style="color:#334155;font-size:1.1rem;max-width:800px;margin:0 auto;line-height:1.8;">Complete hygiene ecosystem — from professional cleaning and pest control to premium manufactured consumables. All solutions tailored to your unique requirements.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SERVICES GRID ═══════════════════════ -->
+<section style="padding:100px 24px;background:#f0f9ff;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="reveal" style="text-align:center;margin-bottom:56px;">
+      <div class="section-label">What We Deliver</div>
+      <h2 class="playfair" style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#0c1a2e;margin-top:12px;">Full Range of Hygiene Solutions</h2>
+      <p style="color:#475569;margin-top:12px;">Professional services backed by years of expertise, quality manufacturing, and client-first approach</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;">
+      <!-- Cleaning Services -->
+      <div class="service-card reveal">
+        <div class="service-icon-wrap"><i class="fas fa-broom"></i></div>
+        <h3 style="font-size:1.3rem;font-weight:800;margin-top:18px;margin-bottom:12px;color:#0c1a2e;">Cleaning Services</h3>
+        <p style="color:#475569;line-height:1.7;">Professional commercial & domestic cleaning with trained, experienced staff. Full PPE, specialised tools, regular site inspections, and custom cleaning schedules.</p>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Deep cleaning</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Daily maintenance</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Industrial cleaning</span>
+        </div>
+      </div>
+
+      <!-- Pest Control -->
+      <div class="service-card reveal" style="animation-delay:.08s;">
+        <div class="service-icon-wrap"><i class="fas fa-bug"></i></div>
+        <h3 style="font-size:1.3rem;font-weight:800;margin-top:18px;margin-bottom:12px;color:#0c1a2e;">Pest Control</h3>
+        <p style="color:#475569;line-height:1.7;">Tailor-made pest control plans for commercial and domestic clients. Eco-conscious methods, scheduled treatments, and proactive monitoring.</p>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Rodent control</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Insect management</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Preventive plans</span>
+        </div>
+      </div>
+
+      <!-- Hygiene Dispensers -->
+      <div class="service-card reveal" style="animation-delay:.16s;">
+        <div class="service-icon-wrap"><i class="fas fa-pump-soap"></i></div>
+        <h3 style="font-size:1.3rem;font-weight:800;margin-top:18px;margin-bottom:12px;color:#0c1a2e;">Hygiene Dispensers & Consumables</h3>
+        <p style="color:#475569;line-height:1.7;">Full range of touchless dispensers, soaps, sanitizers, and hygiene solutions. Supply, installation, and maintenance contracts available.</p>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Hand sanitizers</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Soap dispensers</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Air care</span>
+        </div>
+      </div>
+
+      <!-- Mobile Toilets -->
+      <div class="service-card reveal" style="animation-delay:.24s;">
+        <div class="service-icon-wrap"><i class="fas fa-toilet"></i></div>
+        <h3 style="font-size:1.3rem;font-weight:800;margin-top:18px;margin-bottom:12px;color:#0c1a2e;">Mobile Toilets</h3>
+        <p style="color:#475569;line-height:1.7;">Hygienic, well-maintained mobile sanitation units for events, construction sites, and remote locations. Regular servicing and waste management included.</p>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Event rentals</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Construction sites</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Emergency units</span>
+        </div>
+      </div>
+
+      <!-- Toilet Paper & Paper Towels (Manufactured) -->
+      <div class="service-card reveal" style="animation-delay:.32s;">
+        <div class="service-icon-wrap"><i class="fas fa-roll-toilet"></i></div>
+        <h3 style="font-size:1.3rem;font-weight:800;margin-top:18px;margin-bottom:12px;color:#0c1a2e;">Toilet Paper & Paper Towels</h3>
+        <p style="color:#475569;line-height:1.7;"><strong style="color:#0284c7;">Proudly manufactured by RISEUP Hygiene.</strong> Premium quality toilet paper, paper towels, and other hygiene consumables — consistent supply, competitive pricing.</p>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Jumbo rolls</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Interfold towels</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Bulk supply</span>
+        </div>
+      </div>
+
+      <!-- Hemp Plantation -->
+      <div class="service-card reveal" style="animation-delay:.4s;">
+        <div class="service-icon-wrap"><i class="fas fa-leaf"></i></div>
+        <h3 style="font-size:1.3rem;font-weight:800;margin-top:18px;margin-bottom:12px;color:#0c1a2e;">Hemp Plantation</h3>
+        <p style="color:#475569;line-height:1.7;">Sustainable innovation — exploring eco-friendly raw materials for future hygiene products. Commitment to green solutions and circular economy principles.</p>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Sustainable sourcing</span>
+          <span style="background:#e0f2fe;border-radius:50px;padding:4px 12px;font-size:0.7rem;color:#0284c7;">Eco R&D</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:40px;text-align:center;">
+      <div style="display:inline-flex;align-items:center;gap:12px;background:rgba(14,165,233,0.1);border-radius:50px;padding:10px 24px;">
+        <i class="fas fa-gem" style="color:#0ea5e9;"></i>
+        <span style="color:#334155;font-size:0.85rem;">All services provided on contractual or once-off basis — tailored to buildings, schools, government departments, shopping centres, and institutions.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ MANUFACTURING EXCELLENCE (with background image) ═══════════════════════ -->
+<section class="hero-section" style="min-height:auto;">
+  <div class="bg-img" style="background-image: url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=1600&q=80');"></div>
+  <div class="bg-overlay overlay-soft"></div>
+  <div class="content" style="max-width:1280px;margin:0 auto;padding:100px 24px;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:60px;align-items:center;">
+      <div class="reveal">
+        <div class="badge" style="margin-bottom:20px;width:fit-content;">Our Evolution</div>
+        <h2 class="playfair" style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#0c1a2e;margin-bottom:20px;">From Supplier to <span style="color:#0ea5e9;">Manufacturer</span></h2>
+        <div style="width:60px;height:3px;background:linear-gradient(90deg,#0ea5e9,#38bdf8);margin-bottom:24px;"></div>
+        <p style="color:#334155;line-height:1.8;margin-bottom:20px;">RISEUP Hygiene has grown over the years from being a supplier of products only, to becoming a manufacturer of <strong style="color:#0284c7;">toilet paper, paper towels and other hygiene consumables</strong>.</p>
+        <p style="color:#334155;line-height:1.8;">This vertical integration allows us to ensure consistent quality, reliable supply chains, and competitive pricing for our clients across South Africa. Our manufacturing facility adheres to strict hygiene and quality standards.</p>
+        <div style="display:flex;gap:16px;margin-top:32px;flex-wrap:wrap;">
+          <div style="background:rgba(255,255,255,0.6);backdrop-filter:blur(10px);border-radius:16px;padding:16px;text-align:center;flex:1;min-width:100px;">
+            <i class="fas fa-industry" style="color:#0ea5e9;font-size:1.5rem;"></i>
+            <p style="font-weight:700;margin-top:8px;font-size:0.8rem;">Local Manufacturing</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.6);backdrop-filter:blur(10px);border-radius:16px;padding:16px;text-align:center;flex:1;min-width:100px;">
+            <i class="fas fa-chart-line" style="color:#0ea5e9;font-size:1.5rem;"></i>
+            <p style="font-weight:700;margin-top:8px;font-size:0.8rem;">Consistent Supply</p>
+          </div>
+          <div style="background:rgba(255,255,255,0.6);backdrop-filter:blur(10px);border-radius:16px;padding:16px;text-align:center;flex:1;min-width:100px;">
+            <i class="fas fa-medal" style="color:#0ea5e9;font-size:1.5rem;"></i>
+            <p style="font-weight:700;margin-top:8px;font-size:0.8rem;">Quality Assured</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="display:flex;justify-content:center;animation-delay:.15s;">
+        <div style="position:relative;">
+          <div style="width:280px;height:280px;border-radius:50%;background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(56,189,248,0.1));display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);border:1px solid rgba(14,165,233,0.3);">
+            <i class="fas fa-recycle" style="font-size:6rem;color:#0ea5e9;"></i>
+          </div>
+          <div style="position:absolute;bottom:-10px;right:-10px;background:white;border-radius:50%;padding:12px;box-shadow:0 8px 20px rgba(0,0,0,0.1);">
+            <i class="fas fa-certificate" style="color:#0ea5e9;font-size:1.5rem;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ SERVICE DELIVERY APPROACH ═══════════════════════ -->
+<section style="padding:100px 24px;background:#f0f9ff;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div class="reveal" style="text-align:center;margin-bottom:56px;">
+      <i class="fas fa-clipboard-list" style="color:#0ea5e9;font-size:2rem;"></i>
+      <h2 class="playfair" style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#0c1a2e;margin-top:12px;">Service Delivery Excellence</h2>
+      <p style="color:#475569;">How we ensure consistent, superior hygiene outcomes for every client</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+      <div class="approach-step reveal"><div class="step-num">01</div><div><div style="font-weight:800;margin-bottom:6px;">Trained & Experienced Staff</div><div style="color:#475569;font-size:0.88rem;">Place trained professionals on site with proper identification, uniforms, PPE, and specialised tools.</div></div></div>
+      <div class="approach-step reveal" style="animation-delay:.05s;"><div class="step-num">02</div><div><div style="font-weight:800;margin-bottom:6px;">Regular Site Inspections</div><div style="color:#475569;font-size:0.88rem;">Conduct side inspections and attend meetings as required to ensure quality standards.</div></div></div>
+      <div class="approach-step reveal" style="animation-delay:.1s;"><div class="step-num">03</div><div><div style="font-weight:800;margin-bottom:6px;">Tailor-Made Plans</div><div style="color:#475569;font-size:0.88rem;">Custom cleaning/pest control plans and schedules according to your unique needs.</div></div></div>
+      <div class="approach-step reveal" style="animation-delay:.15s;"><div class="step-num">04</div><div><div style="font-weight:800;margin-bottom:6px;">Service Level Agreement</div><div style="color:#475569;font-size:0.88rem;">Detailed schedule stipulating frequency and scope — full transparency and accountability.</div></div></div>
+      <div class="approach-step reveal" style="animation-delay:.2s;"><div class="step-num">05</div><div><div style="font-weight:800;margin-bottom:6px;">On-Time Delivery</div><div style="color:#475569;font-size:0.88rem;">Supply quality products on time and as requested — reliable logistics.</div></div></div>
+      <div class="approach-step reveal" style="animation-delay:.25s;"><div class="step-num">06</div><div><div style="font-weight:800;margin-bottom:6px;">Continuous Improvement</div><div style="color:#475569;font-size:0.88rem;">Streamlined processes, staff training & development for superior service delivery.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CLIENTS WE SERVE (with background image) ═══════════════════════ -->
+<section class="hero-section" style="min-height:auto;">
+  <div class="bg-img" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1600&q=80');"></div>
+  <div class="bg-overlay overlay-soft"></div>
+  <div class="content" style="max-width:1280px;margin:0 auto;padding:100px 24px;text-align:center;">
+    <div class="reveal">
+      <i class="fas fa-building" style="color:#0ea5e9;font-size:2.5rem;"></i>
+      <h2 class="playfair" style="font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#0c1a2e;margin-top:16px;">Who We Serve</h2>
+      <p style="color:#475569;max-width:600px;margin:12px auto 40px;">Trusted by diverse clients across South Africa</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;max-width:900px;margin:0 auto;">
+      <div class="client-badge reveal"><i class="fas fa-school" style="color:#0ea5e9;font-size:2rem;"></i><p style="font-weight:700;margin-top:12px;">Schools</p></div>
+      <div class="client-badge reveal" style="animation-delay:.05s;"><i class="fas fa-landmark" style="color:#0ea5e9;font-size:2rem;"></i><p style="font-weight:700;margin-top:12px;">Government Departments</p></div>
+      <div class="client-badge reveal" style="animation-delay:.1s;"><i class="fas fa-store" style="color:#0ea5e9;font-size:2rem;"></i><p style="font-weight:700;margin-top:12px;">Shopping Centres</p></div>
+      <div class="client-badge reveal" style="animation-delay:.15s;"><i class="fas fa-building" style="color:#0ea5e9;font-size:2rem;"></i><p style="font-weight:700;margin-top:12px;">Commercial Buildings</p></div>
+      <div class="client-badge reveal" style="animation-delay:.2s;"><i class="fas fa-university" style="color:#0ea5e9;font-size:2rem;"></i><p style="font-weight:700;margin-top:12px;">Institutions</p></div>
+      <div class="client-badge reveal" style="animation-delay:.25s;"><i class="fas fa-home" style="color:#0ea5e9;font-size:2rem;"></i><p style="font-weight:700;margin-top:12px;">Domestic Clients</p></div>
+    </div>
+    <p class="reveal" style="color:#475569;margin-top:32px;font-size:0.9rem;">Contractual or once-off basis — flexible engagement models to suit your requirements.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CTA SECTION ═══════════════════════ -->
+<section style="padding:80px 24px;background:linear-gradient(135deg,#0c1a2e,#071220);">
+  <div style="max-width:1280px;margin:0 auto;text-align:center;">
+    <div class="reveal">
+      <i class="fas fa-handshake" style="color:#38bdf8;font-size:3rem;"></i>
+      <h3 class="playfair" style="font-size:clamp(1.5rem,2.5vw,2rem);font-weight:800;color:white;margin-top:20px;">Ready to elevate your hygiene standards?</h3>
+      <p style="color:#94a3b8;margin:20px auto;max-width:500px;">Let's create a tailor-made hygiene solution for your facility. Contact our team for a consultation or quote.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;">
+        <a href="contact.html" class="btn-primary" style="display:inline-flex;align-items:center;gap:8px;"><i class="fas fa-calendar-alt"></i> Request a quote</a>
+        <a href="contact.html" class="btn-outline" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.3);color:white;"><i class="fas fa-phone-alt"></i> Speak to specialist</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer style="background:linear-gradient(180deg,#0c1a2e 0%,#071220 100%);padding:72px 24px 32px;">
+  <div style="max-width:1280px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:48px;margin-bottom:48px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+          <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#38bdf8);display:flex;align-items:center;justify-content:center;"><i class="fas fa-hand-sparkles" style="color:white;"></i></div>
+          <span style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:white;">RISEUP <span style="color:#38bdf8;">Hygiene</span></span>
+        </div>
+        <p style="color:#64748b;font-size:0.88rem;line-height:1.7;">Manufacturer & service provider of premium hygiene solutions. Black women owned, serving South Africa with integrity and excellence.</p>
+      </div>
+      <div>
+        <h5 style="color:white;font-weight:700;margin-bottom:18px;">Quick Links</h5>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="index.html" style="color:#64748b;text-decoration:none;font-size:0.88rem;">Home</a>
+          <a href="about.html" style="color:#64748b;text-decoration:none;font-size:0.88rem;">About Us</a>
+          <a href="services.html" style="color:#64748b;text-decoration:none;font-size:0.88rem;">Services & Products</a>
+          <a href="contact.html" style="color:#64748b;text-decoration:none;font-size:0.88rem;">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h5 style="color:white;font-weight:700;margin-bottom:18px;">Connect</h5>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:10px;"><i class="fas fa-map-marker-alt" style="color:#0ea5e9;"></i><span style="color:#64748b;">Northern Cape, South Africa</span></div>
+          <div style="display:flex;align-items:center;gap:10px;"><i class="fas fa-phone-alt" style="color:#0ea5e9;"></i><span style="color:#64748b;">+27 (0) 53 123 4567</span></div>
+          <div style="display:flex;align-items:center;gap:10px;"><i class="fas fa-envelope" style="color:#0ea5e9;"></i><span style="color:#64748b;">hello@riseuphygiene.co.za</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:28px;text-align:center;">
+      <p style="color:#475569;font-size:0.8rem;">© 2025 RISEUP Hygiene Pty Ltd — Manufacturer of toilet paper, paper towels & hygiene consumables. Empowering communities, ensuring cleaner environments.</p>
+      <p style="color:#334155;font-size:0.78rem;margin-top:4px;">Cleaner · Safer · Healthier</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Hamburger toggle
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let menuOpen = false;
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.className = menuOpen ? 'mobile-menu-open' : 'mobile-menu-closed';
+  });
+  document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => {
+    menuOpen = false;
+    mobileMenu.className = 'mobile-menu-closed';
+  }));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+
+</body>
+</html>
